@@ -1,4 +1,4 @@
-# 🏥 e-Saúde | Software Testing
+﻿# 🏥 e-Saúde | Software Testing
 
 **Engenharia de Software · Arquitetura · Qualidade e Automação de Testes**
 
@@ -10,19 +10,21 @@ Aplicação web acadêmica desenvolvida para a disciplina de Teste de Software d
 
 O projeto demonstra a aplicação prática de métricas de software, análise estrutural, testes automatizados e refatoração orientada à testabilidade em um sistema de cadastro e triagem de pacientes.
 
-## Resultados da validação acadêmica
+## Resultados e estratégia de validação
 
 | Indicador | Resultado |
 |---|---:|
-| Testes de unidade das regras de negócio | 67 |
+| Testes unitários de triagem clínica | 15 |
+| Testes unitários de agendamento | 13 |
+| Total de testes das regras de negócio | 28 |
 | Testes funcionais com Selenium | 6 |
 | Testes de isolamento com EasyMock | 4 |
-| Total de testes aprovados | **77** |
-| Cobertura de linhas e decisões dos métodos críticos selecionados | **100%** |
+| Total de testes automatizados | **38** |
+| Meta de cobertura dos métodos críticos | **100%** |
 | Tipos de domínio | 12 |
 | Tipos considerados no planejamento de integração após refatoração | 20 |
 
-Os resultados correspondem às execuções realizadas no ambiente acadêmico, com OpenJDK 24. A cobertura indicada refere-se aos métodos críticos selecionados, não ao sistema inteiro. O planejamento de integração não equivale à execução de testes de integração.
+A versão original apresentou 77 testes aprovados no ambiente acadêmico, com OpenJDK 24. Na revisão 2.1.1, a suíte foi reduzida para 38 testes, adequando os testes unitários dos métodos críticos à complexidade ciclomática de McCabe. A aprovação e a cobertura da suíte revisada devem ser reconfirmadas. A cobertura indicada refere-se aos métodos críticos selecionados, não ao sistema inteiro. O planejamento de integração não equivale à execução de testes de integração.
 
 ## Funcionalidades
 
@@ -54,8 +56,8 @@ Foram aplicadas métricas CK e Lorenz & Kidd, complexidade ciclomática de McCab
 
 | Método crítico | McCabe | Casos de teste |
 |---|---:|---:|
-| `TriagemClinica.classificar()` | 15 | 42 |
-| `Agendamento.validarAgendamento()` | 13 | 25 |
+| `TriagemClinica.classificar()` | 15 | 15 |
+| `Agendamento.validarAgendamento()` | 13 | 13 |
 
 ### Diagramas
 
@@ -70,7 +72,7 @@ Os arquivos podem ser visualizados com PlantUML.
 Pré-requisitos: JDK, Maven e, para os testes funcionais, Google Chrome com driver compatível. O projeto utiliza Java 17 como alvo de compilação e foi validado academicamente com OpenJDK 24.
 
 ```bash
-git clone https://github.com/RicardoGrosman/e-saude-software-testing.git
+git clone https://github.com/ricardogrosmanjf-art/e-saude-software-testing.git
 cd e-saude-software-testing
 mvn spring-boot:run
 ```
@@ -106,7 +108,7 @@ pom.xml       Configuração Maven
 
 ## Evolução arquitetural
 
-A versão acadêmica 2.1 introduz a interface `ITriagemClinica`, a implementação gerenciada pelo Spring e a injeção dessa dependência no controlador. Foram adicionados quatro testes com EasyMock, preservando as regras de negócio e os testes anteriores. A versão Maven permanece 2.0.0.
+A versão acadêmica 2.1 introduz a interface `ITriagemClinica`, a implementação gerenciada pelo Spring e a injeção dessa dependência no controlador. Foram adicionados quatro testes com EasyMock, preservando as regras de negócio e os testes anteriores. A revisão acadêmica 2.1.1 adequa a quantidade de testes unitários à complexidade ciclomática de McCabe, preservando a arquitetura e as regras de negócio. A versão Maven permanece 2.0.0.
 
 ## Aviso
 
@@ -116,6 +118,7 @@ Projeto exclusivamente educacional. As regras de triagem não constituem protoco
 
 **Ricardo de Oliveira Grosman** — Engenharia de Software, UniAcademia.
 
-[GitHub](https://github.com/RicardoGrosman) · [LinkedIn](https://www.linkedin.com/in/ricardo-grosman/)
+[GitHub](https://github.com/ricardogrosmanjf-art) · [LinkedIn](https://www.linkedin.com/in/ricardo-grosman/)
 
 Desenvolvido com apoio do ChatGPT, da OpenAI, como ferramenta auxiliar de aprendizado, revisão e documentação, com validação acadêmica pelo autor.
+
