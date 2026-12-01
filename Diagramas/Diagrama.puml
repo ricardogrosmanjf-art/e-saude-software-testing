@@ -1,0 +1,83 @@
+@startuml UML_Completo
+ title e-saude2.0 - Diagrama completo de classes
+ top to bottom direction
+ hide members
+ hide circle
+ skinparam linetype polyline
+ skinparam nodesep 65
+ skinparam ranksep 80
+ skinparam shadowing false
+ skinparam classAttributeIconSize 0
+
+ abstract class Pessoa
+ abstract class ProfissionalSaude
+ class Paciente
+ class Medico
+ class Enfermeiro
+ class SinaisVitais
+ class Atendimento
+ enum PrioridadeAtendimento
+ class UnidadeSaude
+ class Prontuario
+ class FilaAtendimento
+ class Agendamento
+ interface ITriagemClinica
+ class TriagemClinica
+ class CadastroPaciente
+ interface PacienteRepository
+ class RepositorioJdbc
+ class AtendimentoController
+ class "AtendimentoController.Entrada" as Entrada
+ class Aplicacao <<SpringBootApplication>>
+
+ Pessoa <|-- Paciente
+ Pessoa <|-- ProfissionalSaude
+ ProfissionalSaude <|-- Medico
+ ProfissionalSaude <|-- Enfermeiro
+ Paciente "1" *-- "1" SinaisVitais
+
+ Atendimento --> "0..1" Paciente
+ Atendimento --> "0..1" Enfermeiro
+ Atendimento --> "0..1" PrioridadeAtendimento
+ Prontuario --> "0..1" Paciente
+ Prontuario --> "0..*" Atendimento
+ FilaAtendimento --> "0..*" Atendimento
+ FilaAtendimento ..> PrioridadeAtendimento : ordenacao
+ Agendamento --> "0..1" Paciente
+ Agendamento --> "0..1" Medico
+ Agendamento --> "0..1" UnidadeSaude
+ TriagemClinica ..> Paciente
+ TriagemClinica ..> SinaisVitais
+ TriagemClinica ..> PrioridadeAtendimento
+
+ AtendimentoController *-- "1" CadastroPaciente
+ AtendimentoController --> "1" ITriagemClinica : injecao
+ TriagemClinica ..|> ITriagemClinica
+ ITriagemClinica ..> Paciente
+ ITriagemClinica ..> PrioridadeAtendimento
+ AtendimentoController +-- Entrada : tipo aninhado
+ AtendimentoController ..> Entrada : parametro
+ AtendimentoController ..> Paciente : cria
+ AtendimentoController ..> PacienteRepository : injecao
+ AtendimentoController ..> PrioridadeAtendimento
+ CadastroPaciente --> "0..1" PacienteRepository
+ CadastroPaciente ..> Paciente
+ PacienteRepository ..> Paciente
+ RepositorioJdbc ..|> PacienteRepository
+ RepositorioJdbc ..> Paciente
+
+ note right of Aplicacao
+   Inicializa o Spring Boot.
+   Sem referencia direta a outros tipos do projeto.
+ end note
+ legend bottom
+   Triangulo vazio: generalizacao ou realizacao (tracejada)
+   Losango preenchido: composicao
+   Seta continua: associacao navegavel
+   Seta tracejada: dependencia
+   Circulo com cruz: tipo aninhado
+   0..1: referencia potencialmente nula
+   0..*: zero ou mais elementos
+   Multiplicidades representam a estrutura do codigo.
+ endlegend
+@enduml
