@@ -2,7 +2,7 @@
 
 **Engenharia de Software · Arquitetura · Qualidade e Automação de Testes**
 
-![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.0-6DB33F) ![JUnit](https://img.shields.io/badge/JUnit-5-25A162) ![EasyMock](https://img.shields.io/badge/EasyMock-5.2.0-blue) ![Selenium](https://img.shields.io/badge/Selenium-4.21.0-43B02A) ![JaCoCo](https://img.shields.io/badge/JaCoCo-0.8.12-red) ![Maven](https://img.shields.io/badge/Maven-Build-C71A36)
+!\[Java](https://img.shields.io/badge/Java-17-orange) !\[Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.0-6DB33F) !\[JUnit](https://img.shields.io/badge/JUnit-5-25A162) !\[EasyMock](https://img.shields.io/badge/EasyMock-5.2.0-blue) !\[Selenium](https://img.shields.io/badge/Selenium-4.21.0-43B02A) !\[JaCoCo](https://img.shields.io/badge/JaCoCo-0.8.12-red) !\[Maven](https://img.shields.io/badge/Maven-Build-C71A36)
 
 ## Sobre o projeto
 
@@ -12,26 +12,38 @@ O projeto demonstra a aplicação prática de métricas de software, análise es
 
 ## Resultados e estratégia de validação
 
-| Indicador | Resultado |
-|---|---:|
-| Testes unitários de triagem clínica | 15 |
-| Testes unitários de agendamento | 13 |
-| Total de testes das regras de negócio | 28 |
-| Testes funcionais com Selenium | 6 |
-| Testes de isolamento com EasyMock | 4 |
-| Total de testes automatizados | **38** |
-| Meta de cobertura dos métodos críticos | **100%** |
-| Tipos de domínio | 12 |
-| Tipos considerados no planejamento de integração após refatoração | 20 |
+|Indicador|Resultado|
+|-|-:|
+|Testes unitários de triagem clínica|15|
+|Testes unitários de agendamento|13|
+|Total de testes das regras de negócio|28|
+|Testes funcionais com Selenium|6|
+|Testes de isolamento com EasyMock|4|
+|Total de testes automatizados|**38**|
+|Meta de cobertura dos métodos críticos|**100%**|
+|Tipos de domínio|12|
+|Tipos considerados no planejamento de integração após refatoração|20|
 
-A versão original apresentou 77 testes aprovados no ambiente acadêmico, com OpenJDK 24. Na revisão 2.1.1, a suíte foi reduzida para 38 testes, adequando os testes unitários dos métodos críticos à complexidade ciclomática de McCabe. A aprovação e a cobertura da suíte revisada devem ser reconfirmadas. A cobertura indicada refere-se aos métodos críticos selecionados, não ao sistema inteiro. O planejamento de integração não equivale à execução de testes de integração.
+A versão original apresentou 77 testes aprovados. Na revisão acadêmica 2.1.1, a suíte foi reduzida para 38 testes, adequando os testes unitários dos métodos críticos à complexidade ciclomática de McCabe.
+
+
+
+Em 04/12/2026, foram aprovados os 38 testes automatizados, sem falhas, erros ou testes ignorados, em duas execuções Maven.
+
+
+
+O JaCoCo confirmou 100% de cobertura de linhas e ramificações dos métodos críticos selecionados. A cobertura geral registrada na execução dos testes unitários e com mocks foi de 69% das instruções e 86% das ramificações.
+
+
+
+O planejamento de integração não equivale à execução de testes de integração.
 
 ## Funcionalidades
 
-- Cadastro de pacientes e validação de prontuários duplicados.
-- Triagem por sinais vitais e classificação de prioridade.
-- Regras de validação de agendamentos.
-- Representação de fila de atendimento, prontuário e profissionais de saúde no domínio.
+* Cadastro de pacientes e validação de prontuários duplicados.
+* Triagem por sinais vitais e classificação de prioridade.
+* Regras de validação de agendamentos.
+* Representação de fila de atendimento, prontuário e profissionais de saúde no domínio.
 
 Cadastro e triagem estão disponíveis na interface web. As demais funcionalidades permanecem representadas no domínio.
 
@@ -39,31 +51,31 @@ Cadastro e triagem estão disponíveis na interface web. As demais funcionalidad
 
 ```mermaid
 flowchart TD
-    Web[Interface web] --> Controller[AtendimentoController]
-    Controller --> Cadastro[CadastroPaciente]
-    Controller --> IT[ITriagemClinica]
-    Triagem[TriagemClinica] -. implementa .-> IT
-    Cadastro --> Repo[PacienteRepository]
-    JDBC[RepositorioJdbc] -. implementa .-> Repo
-    JDBC --> H2[(H2)]
+    Web\[Interface web] --> Controller\[AtendimentoController]
+    Controller --> Cadastro\[CadastroPaciente]
+    Controller --> IT\[ITriagemClinica]
+    Triagem\[TriagemClinica] -. implementa .-> IT
+    Cadastro --> Repo\[PacienteRepository]
+    JDBC\[RepositorioJdbc] -. implementa .-> Repo
+    JDBC --> H2\[(H2)]
 ```
 
 A versão refatorada utiliza injeção de dependências por construtor e a interface `ITriagemClinica`, permitindo testar o controlador isoladamente com EasyMock.
 
 ## Métricas e estratégia de testes
 
-Foram aplicadas métricas CK e Lorenz & Kidd, complexidade ciclomática de McCabe, análise de valor limite, grafos de fluxo de controle, testes de regressão e planejamento de integração.
+Foram aplicadas métricas CK e Lorenz \& Kidd, complexidade ciclomática de McCabe, análise de valor limite, grafos de fluxo de controle, testes de regressão e planejamento de integração.
 
-| Método crítico | McCabe | Casos de teste |
-|---|---:|---:|
-| `TriagemClinica.classificar()` | 15 | 15 |
-| `Agendamento.validarAgendamento()` | 13 | 13 |
+|Método crítico|McCabe|Casos de teste|
+|-|-:|-:|
+|`TriagemClinica.classificar()`|15|15|
+|`Agendamento.validarAgendamento()`|13|13|
 
 ### Diagramas
 
-- [Diagrama de classes UML](Diagramas/Diagrama.puml)
-- [Grafo de fluxo de controle — Triagem](Diagramas/Grafo1TriagemClinica_classificar.puml)
-- [Grafo de fluxo de controle — Agendamento](Diagramas/Grafo2Agendamento_validarAgendamento.puml)
+* [Diagrama de classes UML](Diagramas/Diagrama.puml)
+* [Grafo de fluxo de controle — Triagem](Diagramas/Grafo1TriagemClinica_classificar.puml)
+* [Grafo de fluxo de controle — Agendamento](Diagramas/Grafo2Agendamento_validarAgendamento.puml)
 
 Os arquivos podem ser visualizados com PlantUML.
 
